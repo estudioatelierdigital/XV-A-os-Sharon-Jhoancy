@@ -1,0 +1,640 @@
+/* ==========================================================================
+   VARIABLES GLOBALES Y RESET
+   ========================================================================== */
+:root {
+    --color-ivory: #FDFBF7; /* Fondo Ivory elegante */
+    --color-ivory-dark: #F4F1EA;
+    --color-text-dark: #2C2C2C; /* Texto oscuro para contraste */
+    
+    /* Configuración de Dorados Elegantes (Evitando amarillos saturados) */
+    --color-gold: #C5A059; /* Oro champaña de base */
+    --color-gold-light: #E5C483;
+    --gradient-gold: linear-gradient(135deg, #A37A3E 0%, #C5A059 50%, #E5C483 100%);
+    
+    --font-titles: 'Pinyon Script', cursive; /* Tipografía caligráfica */
+    --font-subtitles: 'Cinzel', serif; /* Tipografía Serif elegante */
+    --font-text: 'Montserrat', sans-serif; /* Tipografía limpia para lectura */
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+    background-color: #EAEAEA; /* Fondo exterior para escritorio */
+}
+
+body {
+    font-family: var(--font-text);
+    background-color: var(--color-ivory);
+    color: var(--color-text-dark);
+    max-width: 500px; /* Conserva la proporción de invitación móvil en escritorio */
+    margin: 0 auto;
+    position: relative;
+    box-shadow: 0 0 30px rgba(0, 0, 0, 0.1);
+    overflow-x: hidden;
+}
+
+/* ==========================================================================
+   REPRODUCTOR DE MÚSICA (BOTÓN FLOTANTE ORIGINAL)
+   ========================================================================== */
+.audio-container {
+    position: fixed;
+    bottom: 30px;
+    right: 20px;
+    z-index: 1000;
+}
+
+.music-button {
+    width: 55px;
+    height: 55px;
+    border-radius: 50%;
+    background-color: var(--color-gold);
+    color: var(--color-ivory);
+    border: none;
+    box-shadow: 0 4px 15px rgba(197, 160, 89, 0.4);
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: transform 0.3s ease, background-color 0.3s ease;
+}
+
+.music-button:hover {
+    transform: scale(1.1);
+    background: var(--gradient-gold);
+}
+
+.music-icon {
+    width: 24px;
+    height: 24px;
+}
+
+.music-button.playing {
+    animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+    0% { box-shadow: 0 0 0 0 rgba(197, 160, 89, 0.4); }
+    70% { box-shadow: 0 0 0 15px rgba(197, 160, 89, 0); }
+    100% { box-shadow: 0 0 0 0 rgba(197, 160, 89, 0); }
+}
+
+/* ==========================================================================
+   ESTILOS COMUNES DE SECCIÓN Y ELEMENTOS SVG
+   ========================================================================== */
+.section {
+    padding: 60px 20px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    position: relative;
+}
+
+/* Estilo unificado para los nuevos iconos vectoriales SVG */
+.svg-icon {
+    width: 55px;
+    height: 55px;
+    fill: var(--color-gold); /* Pintado en dorado */
+    margin-bottom: 20px;
+    display: inline-block;
+}
+
+/* ==========================================================================
+   1. PORTADA PRINCIPAL (TEXTOS EN BLANCO SEGÚN REQUERIMIENTO)
+   ========================================================================== */
+.section-portada {
+    padding: 0;
+    height: 100vh;
+    min-height: 600px;
+    width: 100%;
+}
+
+.hero-image-container {
+    width: 100%;
+    height: 100%;
+    position: relative;
+    overflow: hidden;
+}
+
+.hero-image {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+}
+
+.hero-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(to bottom, rgba(0,0,0,0.1) 0%, rgba(0,0,0,0.6) 100%);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    align-items: center;
+    padding: 60px 20px 40px 20px;
+}
+
+.name-title {
+    font-family: var(--font-titles);
+    font-size: 80px;
+    color: var(--color-ivory); /* Blanco marfil */
+    font-weight: normal;
+    text-shadow: 2px 2px 10px rgba(0,0,0,0.3);
+    margin-top: 40px;
+    line-height: 1;
+}
+
+.portada-footer {
+    text-align: center;
+}
+
+.subtitle-xv {
+    font-family: var(--font-subtitles);
+    color: var(--color-ivory); /* Blanco marfil */
+    font-size: 18px;
+    letter-spacing: 5px;
+    margin-bottom: 10px;
+}
+
+.date-main {
+    font-family: var(--font-subtitles);
+    color: var(--color-ivory); /* Blanco marfil */
+    font-size: 14px;
+    letter-spacing: 2px;
+}
+
+/* ==========================================================================
+   LETRA DORADA EXCLUSIVA PARA LAS SECCIONES INTERMEDIAS
+   ========================================================================== */
+.special-quote,
+.section-subtitle,
+.names-display,
+.ampersand,
+.song-title,
+.calendar-month,
+.countdown-title,
+.clock-number,
+.countdown-footer,
+.locations-main-title,
+.location-type,
+.location-name,
+.location-time,
+.itinerary-title,
+.timeline-time,
+.timeline-event,
+.dresscode-title,
+.dresscode-type,
+.gifts-title,
+.gifts-text {
+    color: var(--color-gold);
+}
+
+/* Aplicación opcional de gradiente metálico refinado a títulos caligráficos intermedios */
+.names-display,
+.song-title,
+.countdown-title,
+.countdown-footer {
+    background: var(--gradient-gold);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    display: inline-block;
+}
+
+/* ==========================================================================
+   2. FRASE ESPECIAL
+   ========================================================================== */
+.section-phrase {
+    background-color: var(--color-ivory-dark);
+    padding: 50px 30px;
+}
+
+.special-quote {
+    font-family: var(--font-subtitles);
+    font-size: 16px;
+    line-height: 1.8;
+    font-style: italic;
+    background: none !important;
+    -webkit-text-fill-color: initial !important;
+}
+
+/* ==========================================================================
+   3. PADRES
+   ========================================================================== */
+.parents-group {
+    margin: 30px 0;
+}
+
+.names-display {
+    font-family: var(--font-titles);
+    font-size: 36px;
+    margin: 5px 0;
+}
+
+.ampersand {
+    font-family: var(--font-subtitles);
+    font-size: 20px;
+    font-style: italic;
+    display: block;
+    margin: 5px 0;
+}
+
+.ornament-svg, .butterfly-sparkle {
+    width: 150px;
+    height: auto;
+    opacity: 0.6;
+}
+
+/* ==========================================================================
+   4. REPRODUCTOR INVITACIÓN (MOCKUP)
+   ========================================================================== */
+.music-phrase {
+    font-family: var(--font-subtitles);
+    font-size: 12px;
+    letter-spacing: 2px;
+    color: var(--color-text-dark);
+    margin-bottom: 10px;
+    text-transform: uppercase;
+    opacity: 0.7;
+}
+
+.song-title {
+    font-family: var(--font-titles);
+    font-size: 32px;
+    margin-bottom: 20px;
+}
+
+.player-timeline-mock {
+    display: flex;
+    align-items: center;
+    width: 80%;
+    max-width: 300px;
+    gap: 15px;
+}
+
+.time-mock {
+    font-size: 12px;
+    color: var(--color-gold);
+    opacity: 0.8;
+}
+
+.progress-bar-mock {
+    flex-grow: 1;
+    height: 4px;
+    background-color: rgba(197, 160, 89, 0.2);
+    border-radius: 2px;
+    position: relative;
+}
+
+.progress-fill-mock {
+    position: absolute;
+    top: 0;
+    left: 0;
+    height: 100%;
+    width: 40%;
+    background-color: var(--color-gold);
+    border-radius: 2px;
+}
+
+/* ==========================================================================
+   5. CALENDARIO
+   ========================================================================== */
+.calendar-month {
+    font-family: var(--font-subtitles);
+    font-size: 20px;
+    letter-spacing: 4px;
+    margin-bottom: 30px;
+}
+
+.calendar-table-container {
+    width: 100%;
+    max-width: 320px;
+    margin-bottom: 30px;
+}
+
+.calendar-table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.calendar-table th {
+    font-family: var(--font-subtitles);
+    font-weight: 600;
+    font-size: 12px;
+    color: var(--color-gold);
+    padding-bottom: 15px;
+}
+
+.calendar-table td {
+    padding: 10px 0;
+    font-size: 14px;
+}
+
+.marked-day span {
+    display: inline-block;
+    width: 30px;
+    height: 30px;
+    line-height: 30px;
+    background: var(--gradient-gold);
+    color: var(--color-ivory);
+    border-radius: 50%;
+    font-weight: 600;
+}
+
+.wax-seal {
+    width: 80px;
+    height: auto;
+}
+
+/* ==========================================================================
+   6. CUENTA REGRESIVA
+   ========================================================================== */
+.section-countdown {
+    background-color: var(--color-ivory-dark);
+}
+
+.countdown-title {
+    font-family: var(--font-titles);
+    font-size: 40px;
+    margin-bottom: 30px;
+}
+
+.countdown-clock {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 20px;
+}
+
+.clock-unit {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 60px;
+}
+
+.clock-number {
+    font-family: var(--font-subtitles);
+    font-size: 28px;
+    margin-bottom: 5px;
+    background: none !important;
+    -webkit-text-fill-color: initial !important;
+}
+
+.clock-label {
+    font-size: 9px;
+    letter-spacing: 1px;
+    color: var(--color-gold);
+    opacity: 0.8;
+}
+
+.clock-separator {
+    font-family: var(--font-subtitles);
+    font-size: 24px;
+    color: var(--color-gold);
+    margin-top: -15px;
+}
+
+.countdown-footer {
+    font-family: var(--font-titles);
+    font-size: 28px;
+}
+
+/* ==========================================================================
+   7. GALERÍA DE FOTOS (Estilo Polaroid)
+   ========================================================================== */
+.polaroid-container {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 20px;
+    padding: 20px 0;
+}
+
+.polaroid-frame {
+    background: #fff;
+    padding: 10px 10px 30px 10px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.06);
+    width: 45%;
+    max-width: 200px;
+    transition: transform 0.3s ease;
+}
+
+.polaroid-frame img {
+    width: 100%;
+    height: auto;
+    display: block;
+}
+
+.polaroid-frame:nth-child(even) { transform: rotate(3deg); }
+.polaroid-frame:nth-child(odd) { transform: rotate(-3deg); }
+
+/* ==========================================================================
+   8. UBICACIONES
+   ========================================================================== */
+.locations-main-title {
+    font-family: var(--font-subtitles);
+    font-size: 20px;
+    letter-spacing: 3px;
+    margin-bottom: 40px;
+}
+
+.location-card {
+    background-color: #fff;
+    padding: 40px 20px;
+    border-radius: 10px;
+    box-shadow: 0 5px 20px rgba(0,0,0,0.02);
+    width: 90%;
+    margin-bottom: 30px;
+    border-top: 3px solid var(--color-gold);
+}
+
+.location-type {
+    font-family: var(--font-subtitles);
+    font-size: 16px;
+    letter-spacing: 2px;
+    margin-bottom: 15px;
+}
+
+.location-address {
+    font-size: 13px;
+    color: var(--color-text-dark);
+    opacity: 0.7;
+    margin-bottom: 15px;
+    line-height: 1.5;
+}
+
+.location-time {
+    font-family: var(--font-subtitles);
+    font-weight: 600;
+    font-size: 18px;
+    margin-bottom: 25px;
+}
+
+.btn-location, .btn-confirm {
+    display: inline-block;
+    background: var(--gradient-gold);
+    color: var(--color-ivory);
+    text-decoration: none;
+    padding: 12px 30px;
+    font-size: 12px;
+    letter-spacing: 2px;
+    border-radius: 25px;
+    text-transform: uppercase;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    border: none;
+}
+
+.btn-location:hover, .btn-confirm:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(197, 160, 89, 0.3);
+}
+
+/* ==========================================================================
+   9. ITINERARIO
+   ========================================================================== */
+.section-itinerary {
+    background-color: var(--color-ivory-dark);
+}
+
+.itinerary-title {
+    font-family: var(--font-subtitles);
+    font-size: 20px;
+    letter-spacing: 3px;
+    margin-bottom: 40px;
+}
+
+.timeline {
+    width: 80%;
+    max-width: 300px;
+    border-left: 2px solid var(--color-gold);
+    padding-left: 20px;
+    text-align: left;
+}
+
+.timeline-item {
+    position: relative;
+    margin-bottom: 30px;
+}
+
+.timeline-item::before {
+    content: '';
+    position: absolute;
+    left: -27px;
+    top: 0;
+    width: 12px;
+    height: 12px;
+    background-color: var(--color-ivory-dark);
+    border: 2px solid var(--color-gold);
+    border-radius: 50%;
+}
+
+.timeline-item:last-child { margin-bottom: 0; }
+
+.timeline-time {
+    display: block;
+    font-family: var(--font-subtitles);
+    font-weight: 600;
+    font-size: 14px;
+    margin-bottom: 5px;
+}
+
+.timeline-event {
+    font-size: 16px;
+    background: none !important;
+    -webkit-text-fill-color: initial !important;
+}
+
+/* ==========================================================================
+   10. CÓDIGO DE VESTIMENTA & 11. REGALOS
+   ========================================================================== */
+.dresscode-title, .gifts-title {
+    font-family: var(--font-subtitles);
+    font-size: 20px;
+    letter-spacing: 3px;
+    margin-bottom: 25px;
+}
+
+.dresscode-type {
+    font-size: 16px;
+    letter-spacing: 2px;
+}
+
+.gifts-text {
+    font-size: 14px;
+    line-height: 1.6;
+    width: 90%;
+    margin-bottom: 30px;
+    background: none !important;
+    -webkit-text-fill-color: initial !important;
+}
+
+.envelope-img {
+    width: 70px;
+    height: auto;
+    margin-bottom: 20px;
+}
+
+/* ==========================================================================
+   12. CONFIRMACIÓN FINAL (TEXTOS EN BLANCO SEGÚN REQUERIMIENTO)
+   ========================================================================== */
+.section-confirmation {
+    padding: 0;
+    height: 100vh;
+    min-height: 600px;
+    width: 100%;
+}
+
+.confirmation-bg-wrapper {
+    width: 100%;
+    height: 100%;
+    position: relative;
+}
+
+.confirmation-bg-image {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: 25% center; 
+}
+
+.confirmation-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0,0,0,0.6);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    padding: 40px 20px;
+    text-align: center;
+}
+
+.confirmation-title {
+    font-family: var(--font-titles);
+    font-size: 50px;
+    color: var(--color-ivory); /* Blanco marfil */
+    margin-bottom: 20px;
+    background: none !important;
+    -webkit-text-fill-color: initial !important;
+}
+
+.confirmation-deadline {
+    font-family: var(--font-text);
+    font-size: 14px;
+    color: #ffffff; /* Blanco puro */
+    margin-bottom: 40px;
+    max-width: 80%;
+    line-height: 1.6;
+}

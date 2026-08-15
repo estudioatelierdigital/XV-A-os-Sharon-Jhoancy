@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mis XV Años - Sharon Jhoancy</title>
+    <!-- Google Fonts: Tipografías elegantes -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600&family=Pinyon+Script&family=Montserrat:wght@300;400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- REPRODUCTOR DE MÚSICA (Botón Circular Flotante) -->
+    <div class="audio-container">
+        <button id="musicBtn" class="music-button" aria-label="Reproducir/Pausar Música">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" class="music-icon">
+                <path d="M12 3v10.55c-.59-.34-1.27-.55-2-.55-2.21 0-4 1.79-4 4s1.79 4 4 4 4-1.79 4-4V7h4V3h-6z"/>
+            </svg>
+        </button>
+        <audio id="bgMusic" loop>
+            <source src="assets/audio/music.mp3" type="audio/mpeg">
+            Tu navegador no soporta el elemento de audio.
+        </audio>
+    </div>
+
+    <!-- SECCIÓN 1: PORTADA PRINCIPAL -->
+    <header class="section section-portada">
+        <div class="hero-image-container">
+            <!-- Imagen principal de la quinceañera -->
+            <img src="assets/img/portada.jpeg" alt="Sharon Jhoancy" class="hero-image">
+            <div class="hero-overlay">
+                <h1 class="name-title">Sharon Jhoancy</h1>
+                <div class="portada-footer">
+                    <h2 class="subtitle-xv">MIS XV AÑOS</h2>
+                    <p class="date-main">28 AGOSTO 2026</p>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- SECCIÓN 2: FRASE ESPECIAL -->
+    <section class="section section-phrase">
+        <div class="phrase-container">
+            <p class="special-quote">"Hay momentos inolvidables que se atesoran en el corazón para siempre, por esa razón quiero que compartas conmigo ese día tan especial"</p>
+        </div>
+    </section>
+
+    <!-- SECCIÓN 3: PADRES -->
+    <section class="section section-parents">
+        <div class="ornament-top">
+            <img src="assets/img/236ab162198ba0e76f761af4907ba366.png" alt="Decoración" class="ornament-svg">
+        </div>
+        
+        <div class="parents-group">
+            <h3 class="section-subtitle">EN COMPAÑÍA DE MIS PADRES</h3>
+            <p class="names-display">Ulises de Jesús de León Casas</p>
+            <span class="ampersand">y</span>
+            <p class="names-display">Linda Paola Estrada Maldonado</p>
+        </div>
+
+        <div class="ornament-bottom">
+            <img src="assets/img/236ab162198ba0e76f761af4907ba366.png" alt="Decoración" class="butterfly-sparkle">
+        </div>
+    </section>
+
+    <!-- SECCIÓN 5: CALENDARIO -->
+    <section class="section section-calendar">
+        <h3 class="calendar-month">AGOSTO</h3>
+        
+        <div class="calendar-table-container">
+            <table class="calendar-table">
+                <thead>
+                    <tr>
+                        <th>D</th><th>L</th><th>M</th><th>M</th><th>J</th><th>V</th><th>S</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td></td><td></td><td></td><td></td><td></td><td></td><td>1</td>
+                    </tr>
+                    <tr>
+                        <td>2</td><td>3</td><td>4</td><td>5</td><td>6</td><td>7</td><td>8</td>
+                    </tr>
+                    <tr>
+                        <td>9</td><td>10</td><td>11</td><td>12</td><td>13</td><td>14</td><td>15</td>
+                    </tr>
+                    <tr>
+                        <td>16</td><td>17</td><td>18</td><td>19</td><td>20</td><td>21</td><td>22</td>
+                    </tr>
+                    <tr>
+                        <td>23</td><td>24</td><td>25</td><td>26</td><td>27</td><td class="marked-day"><span>28</span></td><td>29</td>
+                    </tr>
+                    <tr>
+                        <td>30</td><td>31</td><td></td><td></td><td></td><td></td><td></td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <div class="wax-seal-container">
+            <img src="assets/img/—Pngtree—gold wax seal icon for_20921944.png" alt="Sello de Cera" class="wax-seal">
+        </div>
+    </section>
+
+    <!-- SECCIÓN 6: CUENTA REGRESIVA -->
+    <section class="section section-countdown">
+        <h3 class="countdown-title">Tan solo faltan</h3>
+        
+        <div class="countdown-clock" data-date="2026-08-28T18:00:00">
+            <div class="clock-unit">
+                <span id="days" class="clock-number">00</span>
+                <span class="clock-label">DÍAS</span>
+            </div>
+            <span class="clock-separator">:</span>
+            <div class="clock-unit">
+                <span id="hours" class="clock-number">00</span>
+                <span class="clock-label">HORAS</span>
+            </div>
+            <span class="clock-separator">:</span>
+            <div class="clock-unit">
+                <span id="minutes" class="clock-number">00</span>
+                <span class="clock-label">MINUTOS</span>
+            </div>
+            <span class="clock-separator">:</span>
+            <div class="clock-unit">
+                <span id="seconds" class="clock-number">00</span>
+                <span class="clock-label">SEGUNDOS</span>
+            </div>
+        </div>
+
+        <p class="countdown-footer">para este día tan especial</p>
+    </section>
+
+    <!-- SECCIÓN 7: GALERÍA DE FOTOS -->
+    <section class="section section-gallery">
+        <div class="polaroid-container">
+            <!-- Espacio para las 4 fotos mencionadas -->
+            <div class="polaroid-frame"><img src="assets/img/foto1.jpeg" alt="Recuerdo 1"></div>
+            <div class="polaroid-frame"><img src="assets/img/foto2.jpeg" alt="Recuerdo 2"></div>
+            <div class="polaroid-frame"><img src="assets/img/foto3.jpeg" alt="Recuerdo 3"></div>
+        </div>
+    </section>
+
+    <!-- SECCIÓN 8: UBICACIONES -->
+    <section class="section section-locations">
+        <h2 class="locations-main-title">¿CUÁNDO Y DÓNDE?</h2>
+        
+        <!-- Ceremonia Religiosa -->
+        <div class="location-card">
+            <h3 class="location-type">CEREMONIA RELIGIOSA</h3>
+            <div class="location-icon">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" class="svg-icon">
+                    <path d="M12 2L8 6H4V22H20V6H16L12 2ZM12 5.83L14.17 8H9.83L12 5.83ZM18 20H6V8H18V20ZM11 10H13V13H16V15H13V18H11V15H8V13H11V10Z"/>
+                </svg>
+            </div>
+            <p class="location-name">Parroquia Exaltación de la Santa Cruz</p>
+            <p class="location-address">Agata, Diag. Sta. Cruz 322, 67196 Guadalupe, N.L.</p>
+            <p class="location-time">6:00 PM</p>
+            <a href="https://maps.app.goo.gl/ufD2goa9dgozaVuQ8?g_st=iw" target="_blank" class="btn-location">VER UBICACIÓN</a>
+        </div>
+
+        <!-- Recepción -->
+        <div class="location-card">
+            <h3 class="location-type">RECEPCIÓN</h3>
+            <div class="location-icon">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" class="svg-icon">
+                    <path d="M14.77,5.88L11.53,2.64C11.33,2.44 11.08,2.34 10.83,2.34C10.57,2.34 10.32,2.44 10.12,2.64L6.96,5.8C6.54,6.22 6.36,6.8 6.43,7.39L6.8,10.66C7.03,12.75 8.78,14.36 10.88,14.43L11,19H8V21H16V19H13L13.12,14.43C15.22,14.36 16.97,12.75 17.2,10.66L17.57,7.39C17.64,6.8 17.46,6.22 17.04,5.8L14.77,5.88M15.46,10.45C15.3,11.85 14.12,12.92 12.72,12.97C11.31,12.92 10.14,11.85 9.97,10.45L9.65,7.66L10.83,6.47L12.03,7.67L13.22,6.47L14.42,7.67L15.6,6.47L15.79,7.39L15.46,10.45Z" />
+                </svg>
+            </div>
+            <p class="location-name">Arcangeles Eventos</p>
+            <p class="location-address">Calle Transportes 109 Col. S.C.O.P. Gpe, N.L.</p>
+            <p class="location-time">7:00 PM</p>
+            <a href="https://maps.app.goo.gl/CEwBfaYPmm95aVBZA?g_st=iw" target="_blank" class="btn-location">VER UBICACIÓN</a>
+        </div>
+    </section>
+
+    <!-- SECCIÓN 9: ITINERARIO -->
+    <section class="section section-itinerary">
+        <h2 class="itinerary-title">ITINERARIO</h2>
+        <div class="timeline">
+            <div class="timeline-item">
+                <span class="timeline-time">6:00 PM</span>
+                <span class="timeline-event">Misa</span>
+            </div>
+            <div class="timeline-item">
+                <span class="timeline-time">7:00 PM</span>
+                <span class="timeline-event">Recepción</span>
+            </div>
+            <div class="timeline-item">
+                <span class="timeline-time">7:30 PM</span>
+                <span class="timeline-event">Entrada</span>
+            </div>
+            <div class="timeline-item">
+                <span class="timeline-time">9:30 PM</span>
+                <span class="timeline-event">Cena</span>
+            </div>
+            <div class="timeline-item">
+                <span class="timeline-time">1:00 AM</span>
+                <span class="timeline-event">Fin del evento</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECCIÓN 10: CÓDIGO DE VESTIMENTA -->
+    <section class="section section-dresscode">
+        <h2 class="dresscode-title">CÓDIGO DE VESTIMENTA</h2>
+        <div class="dresscode-icon">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" class="svg-icon">
+                <path d="M12,2L14,5L13,8H11L10,5L12,2M12,22L9,11L11,9H13L15,11L12,22Z" />
+            </svg>
+        </div>
+        <p class="dresscode-type">FORMAL</p>
+    </section>
+
+    <!-- SECCIÓN 11: REGALOS (LLUVIA DE SOBRES) -->
+    <section class="section section-gifts">
+        <h2 class="gifts-title">REGALOS:</h2>
+        <div class="envelope-container">
+            <img src="assets/img/png-transparent-kraft-paper-envelope-printing-paper-bag-envelope-miscellaneous-rectangle-red-envelope-thumbnail-removebg-preview.png" alt="Lluvia de Sobres" class="envelope-img">
+        </div>
+    </section>
+
+    <!-- SECCIÓN 12: CONFIRMACIÓN -->
+    <section class="section section-confirmation">
+        <div class="confirmation-bg-wrapper">
+            <img src="assets/img/final.jpeg" alt="Sharon Jhoancy" class="confirmation-bg-image">
+            <div class="confirmation-overlay">
+                <h2 class="confirmation-title">Confirma tu asistencia</h2>
+                <p class="confirmation-deadline">Por favor, confirma tu asistencia antes del 20 de agosto.</p>
+                <!-- Botón de WhatsApp -->
+                <a href="https://wa.me/528121736819?text=¡Hola!%20Confirmo%20mi%20asistencia%20a%20los%20XV%20años%20de%20Sharon%20Jhoancy" target="_blank" class="btn-confirm">CONFIRMAR ASISTENCIA</a>
+            </div>
+        </div>
+    </section>
+
+    <script src="script.js"></script>
+</body>
+</html>
